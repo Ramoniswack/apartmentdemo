@@ -38,7 +38,15 @@ export default function MapPageClient() {
     window.requestAnimationFrame(() => {
       const card = [...document.querySelectorAll('[data-listing-card]')]
         .find((item) => item.dataset.listingCard === id);
-      card?.scrollIntoView({ behavior: 'smooth', block: 'center', inline: 'nearest' });
+      if (!card) return;
+      const scroller = card.closest('.s-list');
+      const scrollable = scroller && /(auto|scroll)/.test(getComputedStyle(scroller).overflowY) && scroller.scrollHeight > scroller.clientHeight;
+      if (scrollable) {
+        const top = card.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop - (scroller.clientHeight - card.offsetHeight) / 2;
+        scroller.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+      } else {
+        card.scrollIntoView({ behavior: 'smooth', block: 'center', inline: 'nearest' });
+      }
     });
   };
 
