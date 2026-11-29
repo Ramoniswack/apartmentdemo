@@ -24,7 +24,6 @@ export default function Experiences() {
       <div className="experience-tile-copy">
         <div className="experience-tile-meta">
           <span>{e.area} <i /> {e.dur}</span>
-          <span className="experience-tile-rating"><Star size={13} /> {e.rating.toFixed(2)}</span>
         </div>
         <h3>{e.title}</h3>
         <div className="experience-tile-bottom">
@@ -32,6 +31,7 @@ export default function Experiences() {
           <Link href={`/apartments?area=${e.area}`}>Stay nearby in {e.area} <Icon name="chevR" size={14} /></Link>
         </div>
       </div>
+      <span className="experience-tile-rating"><Star size={13} /> {e.rating.toFixed(2)}</span>
     </article>
   );
 
