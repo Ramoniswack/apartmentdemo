@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import Icon, { LogoMark } from './Icons';
 import { useApp } from './Providers';
+import SearchDialog from './SearchDialog';
 import { BRAND } from '../lib/data';
 
 const NAV = [
@@ -20,6 +21,7 @@ export default function Header() {
   const [menu, setMenu] = useState(false);
   const [mnav, setMnav] = useState(false);
   const [photo, setPhoto] = useState('');
+  const [searchOpen, setSearchOpen] = useState(false);
   const menuRef = useRef(null);
 
   useEffect(() => {
@@ -106,7 +108,7 @@ export default function Header() {
                 </div>
                 {loggedIn ? (
                   <>
-                    <Link href="/account?tab=saved" role="menuitem"><Icon name="heart" size={20} /> Wishlists{saved.length ? ` (${saved.length})` : ''}</Link>
+                    <Link href="/account?tab=saved" role="menuitem"><Icon name="heart" size={20} /> Saved apartments{saved.length ? ` (${saved.length})` : ''}</Link>
                     <Link href="/account?tab=trips" role="menuitem"><Icon name="calendar" size={20} /> Trips</Link>
                     <Link href="/account?tab=messages" role="menuitem"><Icon name="sparkle" size={20} /> Messages</Link>
                     <Link href="/account?tab=profile" role="menuitem"><Icon name="user" size={20} /> Profile</Link>
@@ -118,7 +120,7 @@ export default function Header() {
                   </>
                 ) : (
                   <>
-                    <Link href="/apartments?saved=1" role="menuitem"><Icon name="heart" size={20} /> Wishlists</Link>
+                    <Link href="/apartments?saved=1" role="menuitem"><Icon name="heart" size={20} /> Saved apartments</Link>
                     <Link href="/login" role="menuitem"><Icon name="calendar" size={20} /> Trips</Link>
                     <Link href="/login" role="menuitem"><Icon name="sparkle" size={20} /> Messages</Link>
                     <Link href="/login" role="menuitem"><Icon name="user" size={20} /> Log in or sign up</Link>
@@ -140,7 +142,6 @@ export default function Header() {
                     <Icon name="user" size={20} /> Log out
                   </button>
                 )}
-                <Link href="/account?tab=hosting" role="menuitem" className="menu-host"><Icon name="key" size={20} /> <span><b>Become a host</b><small>It&apos;s easy to start hosting and earn extra income.</small></span></Link>
               </div>
             )}
           </div>
@@ -152,10 +153,11 @@ export default function Header() {
           <Link href="/apartments" className="seg"><small>Where</small><span>Search neighbourhoods</span></Link>
           <Link href="/apartments?open=dates" className="seg"><small>When</small><span>Add dates</span></Link>
           <Link href="/apartments?open=guests" className="seg"><small>Who</small><span>Add guests</span></Link>
-          <Link href="/apartments" className="pill-go" aria-label="Search"><Icon name="search" size={18} strokeWidth={2.4} /></Link>
+          <button type="button" className="pill-go" onClick={() => setSearchOpen(true)} aria-label="Search"><Icon name="search" size={18} strokeWidth={2.4} /></button>
         </div>
       </div>}
     </header>
+      <SearchDialog open={searchOpen} onClose={() => setSearchOpen(false)} kind={path.startsWith('/experiences') ? 'experiences' : 'apartments'} />
       {mnav && (
         <div className="mnav" id="mobile-nav" role="dialog" aria-modal="true" aria-label="Navigation" data-lenis-prevent
           onClick={(event) => { if (event.target.closest('a,button')) setMnav(false); }}>
@@ -171,7 +173,7 @@ export default function Header() {
             {loggedIn && <button type="button" className="mnav-logout" onClick={() => { localStorage.removeItem('ps-auth'); window.location.assign('/login'); }}><Icon name="user" size={20} /> Log out</button>}
           </nav>
           <div className="mnav-foot">
-            <Link href="/apartments" className="btn brand block"><Icon name="search" size={18} /> Search apartments</Link>
+            <button type="button" className="btn brand block" onClick={() => setSearchOpen(true)}><Icon name="search" size={18} /> {path.startsWith('/experiences') ? 'Search experiences' : 'Search apartments'}</button>
             <button className="link-btn" onClick={() => { setMnav(false); openPicker(); }}><Icon name="globe" size={16} /> Language and currency · {cur}</button>
           </div>
         </div>

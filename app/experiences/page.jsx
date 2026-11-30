@@ -14,7 +14,7 @@ export default function Experiences() {
   const clusterC = moreExperiences.slice(7, 12);  // bands 4–5
 
   const renderTile = (e, globalIndex) => (
-    <article key={e.id} className="experience-tile exp" data-index={globalIndex + 1}>
+    <article key={e.id} id={`exp-${e.id}`} className="experience-tile exp" data-index={globalIndex + 1}>
       <img src={img(e.img)} alt={e.title} loading="lazy" style={{ objectPosition: e.pos }} />
       <span className="experience-tile-shade" />
       <div className="experience-tile-top">
@@ -38,6 +38,8 @@ export default function Experiences() {
   return (
     <main className="experiences-page">
       <section className="experience-hero">
+        <img className="experience-hero-bg" src={img(featured.img)} alt="" aria-hidden="true" fetchPriority="high" style={{ objectPosition: featured.pos }} />
+        <span className="experience-hero-bg-shade" aria-hidden="true" />
         <div className="wrap-wide experience-hero-layout">
           <div className="experience-hero-copy">
             <p className="eyebrow">Pokhara, beyond the usual</p>
@@ -47,7 +49,7 @@ export default function Experiences() {
             <div className="experience-hero-foot"><span>LOCAL HOSTS</span><i /> <span>MEMORABLE MOMENTS</span></div>
           </div>
 
-          <article className="experience-feature">
+          <article id={`exp-${featured.id}`} className="experience-feature">
             <img src={img(featured.img)} alt={featured.title} style={{ objectPosition: featured.pos }} fetchPriority="high" />
             <span className="experience-feature-shade" />
             <div className="experience-feature-top">
@@ -71,19 +73,6 @@ export default function Experiences() {
       </section>
 
       <section className="experience-list-section" id="experience-list">
-
-        {/* ── Intro header ── */}
-        <div className="exp-intro-band">
-          <div className="wrap-wide">
-            <div className="experience-section-intro">
-              <div>
-                <p className="eyebrow">Popular this week</p>
-                <h2>Local experiences,<br />hosted by neighbours</h2>
-              </div>
-              <p className="experience-section-note">Sample experiences. Prices are per person.</p>
-            </div>
-          </div>
-        </div>
 
         {/* ── Cluster A: bands 1–2 (tiles 1–5) ── */}
         <div className="exp-cluster">

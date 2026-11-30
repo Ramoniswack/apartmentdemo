@@ -8,14 +8,12 @@ import ListingCard from '../../components/ListingCard';
 import Icon from '../../components/Icons';
 import { useApp } from '../../components/Providers';
 import { LISTINGS } from '../../lib/data';
-import { Estimator, ApplyForm } from '../../components/HostClient';
 
 const TABS = [
   ['profile', 'Profile', 'user'],
   ['trips', 'My trips', 'calendar'],
   ['saved', 'Saved apartments', 'heart'],
   ['messages', 'Messages', 'sparkle'],
-  ['hosting', 'Host your apartment', 'key'],
 ];
 
 export default function AccountPage() {
@@ -80,7 +78,7 @@ export default function AccountPage() {
           <div>
             <p className="eyebrow">My account</p>
             <h1>Welcome, {username}</h1>
-            <p className="muted">Manage your stays, favourites and hosting from one place.</p>
+            <p className="muted">Manage your stays and favourites from one place.</p>
           </div>
         </div>
 
@@ -139,19 +137,6 @@ export default function AccountPage() {
               </div>
             )}
 
-            {active === 'hosting' && (
-              <div className="hosting-dashboard">
-                <div className="account-section-head hosting-head"><div><p className="eyebrow">Hosting</p><h2>Host your apartment</h2><p className="muted">Estimate your earnings and share a few details to get started.</p></div></div>
-                <section className="host-account-section">
-                  <h3>Estimate your earnings</h3>
-                  <Estimator />
-                </section>
-                <section className="host-account-section apply-account">
-                  <div><p className="eyebrow">Next step</p><h3>Start an application</h3><p className="muted">Add your contact details and neighbourhood. Nothing is submitted outside this demo.</p></div>
-                  <ApplyForm />
-                </section>
-              </div>
-            )}
           </div>
         </div>
       </section>

@@ -1,33 +1,26 @@
 'use client';
 import { useState } from 'react';
-import { useRouter } from 'next/navigation';
-import Link from 'next/link';
 import DateRange from './DateRange';
 import Icon from './Icons';
 import Popover from './Popover';
+import SearchDialog from './SearchDialog';
+import { AREAS } from '../lib/data';
 import { fmtShort } from '../lib/dates';
 
 export default function HomeSearch() {
-  const router = useRouter();
+  const [area, setArea] = useState('');
   const [dates, setDates] = useState({ start: null, end: null });
   const [guests, setGuests] = useState(1);
+  const [searchOpen, setSearchOpen] = useState(false);
   const dateLabel = dates.start && dates.end
     ? `${fmtShort(dates.start)} – ${fmtShort(dates.end)}`
     : dates.start ? `${fmtShort(dates.start)} – Add checkout` : 'Add dates';
   const guestLabel = guests > 1 ? `${guests} guests` : 'Add guests';
 
-  const search = () => {
-    const params = new URLSearchParams();
-    if (dates.start && dates.end) {
-      params.set('in', dates.start);
-      params.set('out', dates.end);
-    }
-    if (guests > 1) params.set('guests', String(guests));
-    const query = params.toString();
-    router.push(query ? `/apartments?${query}` : '/apartments');
-  };
+  const search = () => setSearchOpen(true);
 
   return (
+    <>
     <div className="glass-search home-search">
       <details className="glass-search-disclosure">
         <summary className="search-summary">
@@ -36,7 +29,19 @@ export default function HomeSearch() {
         </summary>
       </details>
       <div className="glass-search-fields home-search-fields" role="search" aria-label="Search stays">
-        <Link href="/apartments" className="gs-seg"><small>Where</small><span>Search neighbourhoods</span></Link>
+        <Popover
+          label={<span className="home-search-label"><small>Where</small><span>{area || 'Search neighbourhoods'}</span></span>}
+          active={!!area}
+          title="Neighbourhood"
+          align="left"
+        >
+          <div className="chip-row">
+            <button type="button" className={`chipb${!area ? ' on' : ''}`} onClick={() => setArea('')}>Anywhere</button>
+            {AREAS.map((a) => (
+              <button type="button" key={a.id} className={`chipb${area === a.name ? ' on' : ''}`} onClick={() => setArea(a.name)}>{a.name}</button>
+            ))}
+          </div>
+        </Popover>
         <Popover
           label={<span className="home-search-label"><small>When</small><span>{dateLabel}</span></span>}
           active={!!(dates.start && dates.end)}
@@ -62,6 +67,15 @@ export default function HomeSearch() {
         </Popover>
         <button type="button" className="gs-go" onClick={search} aria-label="Search"><Icon name="search" size={20} strokeWidth={2.4} /></button>
       </div>
+      <SearchDialog
+        open={searchOpen}
+        onClose={() => setSearchOpen(false)}
+        area={area}
+        start={dates.start}
+        end={dates.end}
+        guests={guests}
+      />
     </div>
+    </>
   );
 }

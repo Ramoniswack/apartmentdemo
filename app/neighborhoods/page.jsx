@@ -5,7 +5,7 @@ export const metadata = { title: 'Neighbourhoods in Pokhara' };
 
 export default function Neighborhoods() {
   return (
-    <main>
+    <main className="neighborhoods-page">
       <NeighborhoodsClient />
 
       <section className="wrap-wide sec">

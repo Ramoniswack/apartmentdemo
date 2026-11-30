@@ -201,21 +201,6 @@ export default function Home() {
         </div>
       </Reveal>
 
-      <Reveal as="section" className="home-band home-host-band" delay={80}>
-        <div className="home-content">
-          <div className="cta">
-            <img src={img('rooftop-terrace')} alt="" loading="lazy" />
-            <div className="cta-box">
-              <p className="eyebrow">Host with DemoStay</p>
-              <h2>Own an apartment in Pokhara?</h2>
-              <p>List it on DemoStay and see what it could earn. We handle photos, guests and payouts.</p>
-              <Link href="/account?tab=hosting" className="btn brand">Become a host <Icon name="arrow" size={16} /></Link>
-            </div>
-          </div>
-        </div>
-      </Reveal>
-
-      <Link href="/apartments" className="mobile-search-cta"><Icon name="search" size={18} /> Search</Link>
     </main>
   );
 }
