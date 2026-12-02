@@ -148,7 +148,7 @@ export default function ListingView({ l }) {
 
       <div className="m-bar">
         <div><b>{fmt(l.price)}</b> <span className="muted">night</span><br /><span className="small-t ul">{nights ? `${fmtShort(dates.start)} to ${fmtShort(dates.end)}` : 'Add dates'}</span></div>
-        <a href="#booking" className="btn brand">Make an offer</a>
+        <a href="#booking" className="btn brand">Message host</a>
       </div>
     </main>
   );

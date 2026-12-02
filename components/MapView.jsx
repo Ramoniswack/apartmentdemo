@@ -61,7 +61,7 @@ export default function MapView({ pins = [], activeId = null, selectedId = null,
       map = L.map(mapRef.current, {
         zoomControl: true,
         attributionControl: true,
-        scrollWheelZoom: true,
+        scrollWheelZoom: false,
         preferCanvas: false,
         minZoom: 6,
         maxZoom: 18,

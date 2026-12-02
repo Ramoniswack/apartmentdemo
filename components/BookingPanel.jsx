@@ -6,13 +6,11 @@ import { useApp } from './Providers';
 import { PLANS, rateFor } from '../lib/data';
 import { fmtShort, nightsBetween } from '../lib/dates';
 
-// Nightly price and offer panel (demo: nothing is sent).
+// Nightly price and inquiry panel (demo: nothing is sent).
 export default function BookingPanel({ l, dates, setDates, guests, setGuests, blocked }) {
   const { fmt } = useApp();
   const [cal, setCal] = useState(false);
   const [gOpen, setGOpen] = useState(false);
-  const [mode, setMode] = useState('offer'); // 'offer' | 'inquiry'
-  const [offer, setOffer] = useState(l.price);
   const [f, setF] = useState({ name: '', contact: '', msg: '' });
   const [err, setErr] = useState('');
   const [sent, setSent] = useState(null);
@@ -24,17 +22,13 @@ export default function BookingPanel({ l, dates, setDates, guests, setGuests, bl
   const stay = units * price;
   const service = Math.round(stay * 0.1);
   const total = stay + (units ? l.cleaning : 0) + service;
-  const minOffer = Math.round((price * 0.6) / P.step) * P.step;
-  const diff = Math.round(((price - offer) / price) * 100);
-  const offerTotal = units ? units * offer + l.cleaning : 0;
   const unitLabel = (n) => (n === 1 ? P.unit : P.plural);
   const set = (k) => (e) => { setF({ ...f, [k]: e.target.value }); setErr(''); };
   const submit = (e) => {
     e.preventDefault();
     if (!f.name.trim()) return setErr('Please enter your name.');
     if (!f.contact.trim()) return setErr('Add a phone number or email so the host can reply.');
-    if (mode === 'offer' && (!offer || offer < minOffer)) return setErr(`Offers start from ${fmt(minOffer)} per ${P.unit}.`);
-    setSent({ mode, name: f.name.trim(), offer, units, unit: P.unit, plural: P.plural });
+    setSent({ name: f.name.trim() });
   };
 
   return (
@@ -44,7 +38,7 @@ export default function BookingPanel({ l, dates, setDates, guests, setGuests, bl
         <span className="rate"><Star size={13} /> {l.rating.toFixed(2)} · <a href="#reviews" className="ul">{l.reviews} reviews</a></span>
       </div>
       <p className="book-sub muted small-t">
-        {fmt(l.cleaning)} one-time cleaning fee · <b className="brand-c">Offers welcome</b>
+        {fmt(l.cleaning)} one-time cleaning fee
       </p>
 
       <div className="book-fields">
@@ -82,40 +76,20 @@ export default function BookingPanel({ l, dates, setDates, guests, setGuests, bl
         <p className="center muted small-t" style={{ marginTop: 12 }}>Add dates to see the total price</p>
       )}
       <div className="deal">
-        <div className="deal-tabs" role="tablist" aria-label="How would you like to proceed?">
-          <button role="tab" aria-selected={mode === 'offer'} className={mode === 'offer' ? 'on' : ''} onClick={() => { setMode('offer'); setSent(null); }}>Make an offer</button>
-          <button role="tab" aria-selected={mode === 'inquiry'} className={mode === 'inquiry' ? 'on' : ''} onClick={() => { setMode('inquiry'); setSent(null); }}>Ask the host</button>
-        </div>
-
+        <h3 className="deal-h">Message the host</h3>
         {sent ? (
           <div className="ok" role="status">
-            <b>{sent.mode === 'offer' ? 'Offer sent' : 'Message sent'}, {sent.name}.</b>{' '}
-            {sent.mode === 'offer'
-              ? `You offered ${fmt(sent.offer)} per ${sent.unit}${sent.units ? ` for ${sent.units} ${sent.units === 1 ? sent.unit : sent.plural}` : ''}. The host usually replies within a few hours.`
-              : 'The host will get back to you with availability and details.'}
+            <b>Message sent, {sent.name}.</b>{' '}
+            The host will get back to you with availability and details.
             <br /><span className="muted small-t">Demo only: nothing was actually sent.</span>
           </div>
         ) : (
           <form onSubmit={submit} noValidate>
-            {mode === 'offer' && (
-              <div className="offer-box">
-                <label htmlFor="offer-in">Your offer per {P.unit}</label>
-                <div className="offer-row">
-                  <button type="button" className="icon-btn" onClick={() => setOffer(Math.max(minOffer, offer - P.step))} aria-label="Lower offer"><Icon name="minus" size={14} /></button>
-                  <input id="offer-in" type="number" inputMode="numeric" min={minOffer} step={P.step} value={offer} onChange={(e) => { setOffer(+e.target.value); setErr(''); }} />
-                  <button type="button" className="icon-btn" onClick={() => setOffer(offer + P.step)} aria-label="Raise offer"><Icon name="plus" size={14} /></button>
-                </div>
-                <p className="small-t muted">
-                  {diff > 0 ? <><b className="brand-c">{diff}% below</b> asking price</> : diff < 0 ? 'Above asking price' : 'Matches the asking price'}
-                  {units > 0 ? <> · your total {fmt(offerTotal)}</> : null}
-                </p>
-              </div>
-            )}
             <label className="fld"><span>Your name</span><input type="text" value={f.name} onChange={set('name')} autoComplete="name" /></label>
             <label className="fld"><span>Phone or email</span><input type="text" value={f.contact} onChange={set('contact')} autoComplete="email" /></label>
-            <label className="fld"><span>Message (optional)</span><textarea rows={3} value={f.msg} onChange={set('msg')} placeholder={mode === 'offer' ? 'e.g. Looking for a one-year lease, can pay 3 months upfront' : 'Ask about availability, long stays or facilities'} /></label>
+            <label className="fld"><span>Message (optional)</span><textarea rows={3} value={f.msg} onChange={set('msg')} placeholder="Ask about availability, long stays or facilities" /></label>
             {err && <p className="err" role="alert">{err}</p>}
-            <button type="submit" className="btn brand block">{mode === 'offer' ? 'Send offer to host' : 'Send message'}</button>
+            <button type="submit" className="btn brand block">Send message</button>
             <p className="center muted small-t">No payment taken. You and the host agree the final price.</p>
           </form>
         )}
